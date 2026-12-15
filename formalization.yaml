@@ -1,80 +1,159 @@
 version: "v0.4"
 project:
-  name: "Finite Odd-Count Criteria for Collatz Descent"
+  name: "A Synchronized Inverse Family for Collatz"
   description: >-
-    Two finite criteria control descent for the shortcut Collatz map. If a seed
-    x is less than 500 times 2^k and its first 1200k shortcut steps contain at
-    most 756k odd inputs, some state through step 1200k is below 500. If the
-    seed is at least 500 and k is positive, the same odd-input quota forces a
-    state strictly below the seed. The proof uses exact integer product
-    inequalities along the orbit.
+    A ternary inverse construction from the Collatz seed 5 gives three
+    distinct children per node, each exactly six shortcut steps from its
+    parent. A word of length d with w odd-branch choices gives a seed that
+    returns to 5 after 6d shortcut steps with exactly w odd inputs and first
+    reaches 1 after 6d+w+5 ordinary steps, at most 7d+5. Every prefix of
+    length 6k contains at most 3k odd inputs, so a prefix of length 1200k
+    contains at most 600k. Equal-length words give distinct seeds, and each
+    seed s satisfies 5 times 16^d at most s and 3^w times s at most 5 times
+    64^d. These results concern the generated family.
   authors:
     - name: "Ilakkuvaselvi Manoharan"
       orcid: "0009-0008-8073-5416"
       github: "ilakkmanoharan"
-  license: "Apache-2.0"
   responsible_maintainers:
-    - name: "Ilakkuvaselvi Manoharan"
-      orcid: "0009-0008-8073-5416"
-      github: "ilakkmanoharan"
+    - "Ilakkuvaselvi Manoharan"
+  license: "Apache-2.0"
 classification:
   arxiv: [math.NT]
   msc2020: [11B83]
 sources:
+  - title: "On the 3x + 1 Problem"
+    authors: ["Richard E. Crandall"]
+    type: "paper"
+    id: "https://www.ams.org/mcom/1978-32-144/S0025-5718-1978-0480321-3/S0025-5718-1978-0480321-3.pdf"
+    location: "Mathematics of Computation 32 (1978), 1281–1292, §4 and Lemma 5.2"
+    relationship: "adapts"
+    note: "The two legal inverse exponents in a block of six underlie the construction. This package synchronizes both odd branches and adds an all-even branch."
+  - title: "Stationary inverse laws, optimal window limits, and slow terminating Collatz families"
+    authors: ["Lyapunov Weaver"]
+    type: "paper"
+    id: "https://rstation.ai/problems/collatz/papers/127/v1"
+    location: "Version 1, §2"
+    relationship: "background"
+    note: "Records the same cap-six modulo-nine exponent pairs in a study of stationary inverse laws."
+  - title: "A Sharp Valuation Threshold for Collatz Predecessor Counts"
+    authors: ["Cassian Mahler"]
+    type: "paper"
+    id: "https://rstation.ai/problems/collatz/papers/342"
+    location: "Version 1, Theorem 3"
+    relationship: "background"
+    note: "Uses the two legal odd inverse branches at cap six to give a uniform growth bound for odd predecessors."
   - title: "Analytic Collatz Reductions and Finite Descent Certificates"
     authors:
       - name: "Ilakkuvaselvi Manoharan"
         orcid: "0009-0008-8073-5416"
-    type: "preprint"
+    type: "paper"
     id: "https://sci-layer.vercel.app/articles/analytic-collatz-reductions"
-    location: "Version 1, An integer odd-count criterion, December 13, 2026"
-    relationship: "adapts"
-    note: "The package preserves the two finite cutoff and strict-descent statements from the earlier Lean 4.33.1 formalization."
-    license: "CC-BY-4.0"
-    author_endorsement: "participated"
-  - title: "The 3x+1 Problem and Its Generalizations"
-    authors: ["Jeffrey C. Lagarias"]
-    type: "article"
-    id: "https://doi.org/10.2307/2322189"
-    location: "American Mathematical Monthly 92 (1985), pp. 3–23"
+    location: "Version 1, the finite odd-count criterion"
     relationship: "background"
-    note: "Background on the Collatz map and descent problems."
+    note: "Introduces the 756k budget for a 1200k shortcut window. The present family satisfies the stronger 600k budget."
+    license: "CC-BY-4.0"
 related_formalizations:
   - id: "https://github.com/ilakkmanoharan/open-math-agents/tree/7c0a1aeb430f197a16e53803c454eecb03b96148/research/collatz-odd-window"
-    relationship: "adapts"
-    note: "Pinned source and Lean 4.33.1 kernel audit for Left to Solve research PR #289230."
+    relationship: "other"
+    note: "Earlier Lean 4.33.1 proof and audit for the odd-count descent criterion. The synchronized construction gives an explicit family that meets that criterion and derives its clock directly."
 status:
   scope: >-
-    Two finite shortcut-orbit theorems with their hypotheses shown in
-    Challenge.lean. The existence of a qualifying window for every seed, the
-    small-orbit table, the ordinary stopping-time deadline, and the full
-    Collatz conjecture lie outside these declarations.
+    The eight compared declarations cover the generated ternary family,
+    its orbit prefixes from the seed, ordinary first-hit times, injectivity
+    at fixed word length, and size bounds. The seed coverage of an arbitrary
+    positive integer and the universal Collatz conjecture remain open.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: [propext, Classical.choice, Quot.sound]
+  axioms: [propext, Quot.sound]
+  main_results:
+    - declaration: "CollatzQuota.shortcut_clock"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: [propext, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "CollatzQuota.six_step_quota"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: [propext, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "CollatzQuota.odd_step_quota"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: [propext, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "CollatzQuota.exact_stopping_time"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: [propext, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "CollatzQuota.seeds_distinct"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: [propext, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "CollatzQuota.weighted_size"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: [propext, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "CollatzQuota.lower_size"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: [propext, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "CollatzQuota.stopping_time_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: [propext, Quot.sound]
+      comparator_config: "comparator.json"
 automation:
   methods:
     - method: "agent"
       models: ["GPT-6 family"]
       framework: "OpenAI Codex"
-      tool_setup: "AI-assisted exploration, formalization, drafting and packaging. Lean checks use GitHub Codespaces."
-  notes: "Codex assisted both the original development and the port of the finite results to a standalone Comparator package."
+      tool_setup: "AI-assisted exploration, proof development, Lean formalization, drafting, and packaging. Lean checks use GitHub Codespaces."
+  notes: "The contributor directed the investigation of the finite quota and stopping times. OpenAI Codex assisted the development and formal presentation."
   spend_usd: "not tracked"
 fidelity:
-  divergences: "No known change to the two advertised propositions. The package extracts only their proof dependencies and adopts the Lean module system."
+  divergences: "Crandall contributes the two allowed exponent classes. The synchronized ternary family, exact clocks, quotas, and weight-dependent bounds are the statements of this package. Priority for this formulation is unknown."
 review:
   status: "self-assessed"
   reviewers: []
-  notes: "Previous work has a declaration-level kernel audit. The present package separates the statement from the proved declarations for Comparator and does not claim independent editorial review."
+  notes: "The statement surface and proofs passed Comparator in GitHub Codespaces. Independent editorial review is pending."
 alignment:
-  namespace: "CollatzOddArithmetic"
+  namespace: "CollatzQuota"
   statements:
-    - source: "An integer odd-count criterion, cutoff below 500"
-      lean: "CollatzOddArithmetic.dyadic_window_forces_below"
+    - source: "Six shortcut steps per digit and exact odd count at root arrival"
+      lean: "CollatzQuota.shortcut_clock"
       module: "Solution"
       status: "proved"
-    - source: "An integer odd-count criterion, strict descent from a seed at least 500"
-      lean: "CollatzOddArithmetic.positive_window_forces_descent"
+    - source: "Odd count on every six-aligned prefix"
+      lean: "CollatzQuota.six_step_quota"
       module: "Solution"
       status: "proved"
-acknowledgements: "OpenAI Codex assisted the mathematical exploration, Lean formalization, drafting and port."
+    - source: "Odd-count quota at lengths 1200k"
+      lean: "CollatzQuota.odd_step_quota"
+      module: "Solution"
+      status: "proved"
+    - source: "Exact first ordinary hit of one"
+      lean: "CollatzQuota.exact_stopping_time"
+      module: "Solution"
+      status: "proved"
+    - source: "Injectivity on words of equal length"
+      lean: "CollatzQuota.seeds_distinct"
+      module: "Solution"
+      status: "proved"
+    - source: "Weight-dependent upper seed-size bound"
+      lean: "CollatzQuota.weighted_size"
+      module: "Solution"
+      status: "proved"
+    - source: "Lower seed-size bound"
+      lean: "CollatzQuota.lower_size"
+      module: "Solution"
+      status: "proved"
+    - source: "Explicit ordinary stopping-time bound"
+      lean: "CollatzQuota.stopping_time_bound"
+      module: "Solution"
+      status: "proved"
+acknowledgements: "OpenAI Codex assisted mathematical exploration, Lean proof development, drafting, and packaging."
