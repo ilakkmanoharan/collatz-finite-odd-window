@@ -1,4 +1,4 @@
-name = "collatzFiniteOddWindow"
+name = "collatzSynchronizedQuota"
 version = "0.1.0"
 defaultTargets = ["Challenge", "Solution"]
 

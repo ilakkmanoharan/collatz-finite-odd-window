@@ -1,8 +1,11 @@
-GitHub Codespaces, 2026-12-15
-Lean 4.36.0, x86_64-unknown-linux-gnu, 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9 (Release)
-Commands: lake build ; lake comparator --paranoid
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+GitHub Codespaces, December 15, 2026
 
-'CollatzOddArithmetic.dyadic_window_forces_below' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CollatzOddArithmetic.positive_window_forces_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-Comparator accepted the two Solution propositions against Challenge. Lean's paranoid and default kernels, lean4lean, nanoda, con-leche, and con-ron accepted the proof export.
+'CollatzQuota.shortcut_clock' depends on axioms: [propext, Quot.sound]
+'CollatzQuota.six_step_quota' depends on axioms: [propext, Quot.sound]
+'CollatzQuota.odd_step_quota' depends on axioms: [propext, Quot.sound]
+'CollatzQuota.exact_stopping_time' depends on axioms: [propext, Quot.sound]
+'CollatzQuota.seeds_distinct' depends on axioms: [propext, Quot.sound]
+'CollatzQuota.weighted_size' depends on axioms: [propext, Quot.sound]
+'CollatzQuota.lower_size' depends on axioms: [propext, Quot.sound]
+'CollatzQuota.stopping_time_bound' depends on axioms: [propext, Quot.sound]
