@@ -1,0 +1,80 @@
+version: "v0.4"
+project:
+  name: "Finite Odd-Count Criteria for Collatz Descent"
+  description: >-
+    Two finite criteria control descent for the shortcut Collatz map. If a seed
+    x is less than 500 times 2^k and its first 1200k shortcut steps contain at
+    most 756k odd inputs, some state through step 1200k is below 500. If the
+    seed is at least 500 and k is positive, the same odd-input quota forces a
+    state strictly below the seed. The proof uses exact integer product
+    inequalities along the orbit.
+  authors:
+    - name: "Ilakkuvaselvi Manoharan"
+      orcid: "0009-0008-8073-5416"
+      github: "ilakkmanoharan"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Ilakkuvaselvi Manoharan"
+      orcid: "0009-0008-8073-5416"
+      github: "ilakkmanoharan"
+classification:
+  arxiv: [math.NT]
+  msc2020: [11B83]
+sources:
+  - title: "Analytic Collatz Reductions and Finite Descent Certificates"
+    authors:
+      - name: "Ilakkuvaselvi Manoharan"
+        orcid: "0009-0008-8073-5416"
+    type: "preprint"
+    id: "https://sci-layer.vercel.app/articles/analytic-collatz-reductions"
+    location: "Version 1, An integer odd-count criterion, December 13, 2026"
+    relationship: "adapts"
+    note: "The package preserves the two finite cutoff and strict-descent statements from the earlier Lean 4.33.1 formalization."
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "The 3x+1 Problem and Its Generalizations"
+    authors: ["Jeffrey C. Lagarias"]
+    type: "article"
+    id: "https://doi.org/10.2307/2322189"
+    location: "American Mathematical Monthly 92 (1985), pp. 3–23"
+    relationship: "background"
+    note: "Background on the Collatz map and descent problems."
+related_formalizations:
+  - id: "https://github.com/ilakkmanoharan/open-math-agents/tree/7c0a1aeb430f197a16e53803c454eecb03b96148/research/collatz-odd-window"
+    relationship: "adapts"
+    note: "Pinned source and Lean 4.33.1 kernel audit for Left to Solve research PR #289230."
+status:
+  scope: >-
+    Two finite shortcut-orbit theorems with their hypotheses shown in
+    Challenge.lean. The existence of a qualifying window for every seed, the
+    small-orbit table, the ordinary stopping-time deadline, and the full
+    Collatz conjecture lie outside these declarations.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6 family"]
+      framework: "OpenAI Codex"
+      tool_setup: "AI-assisted exploration, formalization, drafting and packaging. Lean checks use GitHub Codespaces."
+  notes: "Codex assisted both the original development and the port of the finite results to a standalone Comparator package."
+  spend_usd: "not tracked"
+fidelity:
+  divergences: "No known change to the two advertised propositions. The package extracts only their proof dependencies and adopts the Lean module system."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Previous work has a declaration-level kernel audit. The present package separates the statement from the proved declarations for Comparator and does not claim independent editorial review."
+alignment:
+  namespace: "CollatzOddArithmetic"
+  statements:
+    - source: "An integer odd-count criterion, cutoff below 500"
+      lean: "CollatzOddArithmetic.dyadic_window_forces_below"
+      module: "Solution"
+      status: "proved"
+    - source: "An integer odd-count criterion, strict descent from a seed at least 500"
+      lean: "CollatzOddArithmetic.positive_window_forces_descent"
+      module: "Solution"
+      status: "proved"
+acknowledgements: "OpenAI Codex assisted the mathematical exploration, Lean formalization, drafting and port."
