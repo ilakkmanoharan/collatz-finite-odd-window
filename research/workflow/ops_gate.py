@@ -27,12 +27,49 @@ def digest(path):
 
 
 def safe_file(root, rel, paths):
-    if rel not in paths or Path(rel).is_absolute():
+    if rel not in paths or Path(rel).is_absolute() or ".." in Path(rel).parts or Path(rel).as_posix() != rel:
         raise ValueError(f"not a tracked file: {rel}")
     path = root / rel
-    if not path.resolve().is_relative_to(root.resolve()) or path.is_symlink() or not path.is_file():
+    if path.resolve() != path or not path.resolve().is_relative_to(root.resolve()) or not path.is_file():
         raise ValueError(f"unsafe or missing file: {rel}")
     return path
+
+
+def committed_file(root, rel, paths, head):
+    path = safe_file(root, rel, paths)
+    try:
+        blob = git(root, "cat-file", "blob", f"{head}:{rel}")
+    except subprocess.CalledProcessError as error:
+        raise ValueError(f"not a committed regular file: {rel}") from error
+    if blob != path.read_bytes():
+        raise ValueError(f"working bytes differ from pinned commit: {rel}")
+    return path
+
+
+def batch_plan(root, manifest_rel, base="main"):
+    from batch_gate import plan
+    cfg = config(root)
+    if cfg["role"] == "backup":
+        raise ValueError("passive backup does not plan submissions")
+    head = exact_head(root)
+    paths = set(tracked(root))
+    manifest = committed_file(root, manifest_rel, paths, head)
+    value = json.loads(manifest.read_text(encoding="utf-8"))
+    if cfg.get("visibility") == "public" and value.get("classification") != "public-safe":
+        raise ValueError("private manifest is not eligible in a public repository")
+    # Both CLIs use paths relative to the manifest, not the repo root.
+    result = plan(value, manifest.parent, base)
+    papers = [value["parent_paper"]] + [item["paper"] for item in value["components"]]
+    records = [paper[field] for paper in papers for field in ("source", "pdf")]
+    records += [item["lean_source"] for item in value["components"] if "lean_source" in item]
+    for record in records:
+        rel = (manifest.parent / record["path"]).relative_to(root).as_posix()
+        path = committed_file(root, rel, paths, head)
+        if digest(path) != record["sha256"]:
+            raise ValueError(f"committed artifact hash mismatch: {rel}")
+    return {"manifest_head": head, "manifest_sha256": digest(manifest),
+            "plan": result, "proof_verdict": "not_independently_checked",
+            "submission_status": "not_submitted"}
 
 
 def config(root):
@@ -75,7 +112,7 @@ def lean_plan(root, rel, declaration):
         raise ValueError("passive backup: check exact evidence at source, not a duplicate job")
     head = exact_head(root)
     paths = set(tracked(root))
-    src = safe_file(root, rel, paths)
+    src = committed_file(root, rel, paths, head)
     if src.suffix != ".lean" or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_'.]*", declaration):
         raise ValueError("invalid Lean source or declaration")
     pin = None
@@ -84,7 +121,7 @@ def lean_plan(root, rel, declaration):
             break
         candidate = (directory / "lean-toolchain").relative_to(root).as_posix()
         if candidate in paths:
-            pin = safe_file(root, candidate, paths)
+            pin = committed_file(root, candidate, paths, head)
             break
     if pin is None:
         raise ValueError("no pinned lean-toolchain found; select exact existing project checker")
@@ -146,20 +183,7 @@ def main():
         elif args.command == "lean-plan":
             result = lean_plan(root, args.path, args.declaration)
         elif args.command == "batch":
-            from batch_gate import plan
-            cfg = config(root)
-            if cfg["role"] == "backup":
-                raise ValueError("passive backup does not plan submissions")
-            head = exact_head(root)
-            rel = args.manifest.as_posix()
-            manifest = safe_file(root, rel, set(tracked(root)))
-            value = json.loads(manifest.read_text(encoding="utf-8"))
-            if cfg.get("visibility") == "public" and value.get("classification") != "public-safe":
-                raise ValueError("private manifest is not eligible in a public repository")
-            result = {"manifest_head": head, "manifest_sha256": digest(manifest),
-                      "plan": plan(value, root, args.base),
-                      "proof_verdict": "not_independently_checked",
-                      "submission_status": "not_submitted"}
+            result = batch_plan(root, args.manifest.as_posix(), args.base)
         else:
             result = backup_compare(json.loads(args.source_json.read_text()),
                                     json.loads(args.destination_json.read_text()))

@@ -1,9 +1,10 @@
+import hashlib
 import json
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from ops_gate import backup_compare, inventory, lean_plan
+from ops_gate import backup_compare, batch_plan, inventory, lean_plan
 
 class TestOps(unittest.TestCase):
     def setUp(self):
@@ -69,6 +70,38 @@ class TestOps(unittest.TestCase):
         self.assertFalse(backup_compare(record,{**dst,"files":[]})["tree_entry_match"])
         with self.assertRaises(ValueError):
             backup_compare(record,{**dst,"complete":False})
+
+    def make_nested_batch(self, ignore_pdfs=False):
+        packet=self.root/"packet"
+        packet.mkdir()
+        if ignore_pdfs:
+            (self.root/".gitignore").write_text("*.pdf\n")
+        def record(name, content):
+            (packet/name).write_bytes(content)
+            return {"path":name,"sha256":hashlib.sha256(content).hexdigest()}
+        def paper(name):
+            return {"id":name,"source":record(name+".md",b"fixture"),
+                    "pdf":record(name+".pdf",b"%PDF-1.4"),"reviewed":True}
+        lid="T-test.A01.Q01.L01"
+        r=lid+".R01"; h=r+".H01"
+        manifest={"schema":"lemmapilot.lemma-batch.v2","theory_id":"T-test","area_id":"A01",
+                  "question_id":"Q01","lemma_id":lid,"classification":"private",
+                  "parent_paper":paper("parent"),"components":[
+                  {"id":r,"kind":"reduction","parent_id":lid,"status":"open","statement":"r","paper":paper("r")},
+                  {"id":h,"kind":"hypothesis","parent_id":r,"status":"open","statement":"h","paper":paper("h")}]}
+        (packet/"manifest.json").write_text(json.dumps(manifest))
+        self.commit()
+
+    def test_nested_manifest(self):
+        self.make_nested_batch()
+        result=batch_plan(self.root,"packet/manifest.json","research/existing")
+        self.assertEqual(result["plan"]["batch"]["base"],"research/existing")
+        self.assertEqual(result["submission_status"],"not_submitted")
+
+    def test_ignored_artifacts_blocked(self):
+        self.make_nested_batch(ignore_pdfs=True)
+        with self.assertRaisesRegex(ValueError,"not a tracked file"):
+            batch_plan(self.root,"packet/manifest.json")
 
 if __name__ == "__main__":
     unittest.main()

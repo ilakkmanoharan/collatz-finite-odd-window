@@ -4,9 +4,11 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 
 ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,159}$")
+PIN = re.compile(r"^leanprover/lean4:(?:v\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?|nightly-\d{4}-\d{2}-\d{2})$")
 HEX = re.compile(r"^[a-f0-9]{64}$")
 SHA = re.compile(r"^[a-f0-9]{40}$")
 STATES = {"open", "conditional", "candidate", "verified", "counterexample"}
@@ -24,8 +26,10 @@ def checked_file(root, record):
     require(isinstance(record, dict), "missing paper file")
     rel = record.get("path")
     require(isinstance(rel, str) and rel and not Path(rel).is_absolute(), "invalid file path")
-    p = (root / rel).resolve()
-    require(p.is_relative_to(root.resolve()) and p.is_file(), f"missing or escaping file: {rel}")
+    require(".." not in Path(rel).parts and Path(rel).as_posix() == rel, "noncanonical artifact path")
+    original = root.resolve() / rel
+    p = original.resolve()
+    require(p == original and p.is_relative_to(root.resolve()) and p.is_file(), f"missing or escaping file: {rel}")
     require(HEX.fullmatch(record.get("sha256", "")) and hashlib.sha256(p.read_bytes()).hexdigest() == record["sha256"], f"file hash mismatch: {rel}")
     return p
 
@@ -39,6 +43,13 @@ def paper(root, p, seen):
     require(md != pdf and pdf.suffix.lower() == ".pdf" and pdf.read_bytes().startswith(b"%PDF-"), f"missing PDF structure: {pid}")
     require(p.get("reviewed") is True, f"paper not review-ready: {pid}")
 
+def valid_branch(base):
+    if not isinstance(base, str) or not base or base.startswith("-") or "@{" in base:
+        return False
+    result = subprocess.run(["git", "check-ref-format", "--branch", base],
+                            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=False)
+    return result.returncode == 0 and result.stdout.decode().rstrip("\n") == base
+
 def plan(manifest, root, base="main"):
     """Validated plan, not observed PRs. All evidence must subsequently be read live."""
     require(manifest.get("schema") == "lemmapilot.lemma-batch.v2", "wrong schema")
@@ -46,7 +57,7 @@ def plan(manifest, root, base="main"):
     for field in ("theory_id", "area_id", "question_id"):
         identifier(manifest.get(field))
     require(manifest.get("classification") in {"private", "public-safe"}, "classification missing")
-    require(isinstance(base, str) and ID.fullmatch(base), "invalid base branch")
+    require(valid_branch(base), "invalid base branch")
     items = manifest.get("components")
     require(isinstance(items, list) and 1 <= len(items) <= 300, "bounded component list required")
     by_id = {}
@@ -79,6 +90,7 @@ def plan(manifest, root, base="main"):
                 require(e.get("statement_sha256") == hashlib.sha256(item["statement"].encode()).hexdigest(), f"statement hash mismatch: {cid}")
                 require(e.get("verdict") == "pass" and e.get("statement_match") is True and e.get("axiom_policy_pass") is True, f"verification incomplete: {cid}")
                 require(all(isinstance(e.get(k), str) and e[k].strip() for k in ("declaration","toolchain","checked_at","checker_url")), f"incomplete receipt: {cid}")
+                require(PIN.fullmatch(e["toolchain"]), f"immutable Lean toolchain pin required: {cid}")
                 require(SHA.fullmatch(e.get("head_sha", "")), f"missing verified commit: {cid}")
                 require(e["checker_url"].startswith("https://"), f"invalid checker URL: {cid}")
         elif item["status"] == "verified":
@@ -116,3 +128,4 @@ def main():
         p.exit(1,f"blocked: {e}\n")
 if __name__ == "__main__":
     main()
+

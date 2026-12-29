@@ -32,4 +32,21 @@ class Tests(unittest.TestCase):
     def test_statement(self):
         m=self.fixture();m["components"][-1]["statement"]="weakened";self.assertRaises(ValueError,plan,m,self.root)
 
+    def test_stacked_base(self):
+        result=plan(self.fixture(),self.root,"research/existing-parent")
+        self.assertEqual(result["components"][0]["base"],"research/existing-parent")
+        with self.assertRaises(ValueError):
+            plan(self.fixture(),self.root,"bad..branch")
+    def test_immutable_toolchain(self):
+        m=self.fixture()
+        p=m["components"][-1]
+        p["status"]="verified"
+        p["lean_source"]=self.file("Proof.lean",b"example")
+        p["verification"]={"source_sha256":p["lean_source"]["sha256"],"statement_sha256":hashlib.sha256(p["statement"].encode()).hexdigest(),"verdict":"pass","statement_match":True,"axiom_policy_pass":True,"declaration":"example","toolchain":"stable","checked_at":"2026-12-29T00:00:00Z","checker_url":"https://example.invalid/check","head_sha":"a"*40}
+        with self.assertRaisesRegex(ValueError,"immutable"):
+            plan(m,self.root)
+        p["verification"]["toolchain"]="leanprover/lean4:v4.19.0"
+        self.assertEqual(plan(m,self.root)["open_obligations"],[])
+
 if __name__=="__main__":unittest.main()
+
