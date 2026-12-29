@@ -48,5 +48,24 @@ class Tests(unittest.TestCase):
         p["verification"]["toolchain"]="leanprover/lean4:v4.19.0"
         self.assertEqual(plan(m,self.root)["open_obligations"],[])
 
+    def test_counterexample_without_proof(self):
+        m=self.fixture()
+        m["components"].pop()
+        m["components"][-1]["status"]="counterexample"
+        result=plan(m,self.root)
+        self.assertEqual(result["open_obligations"],[])
+        self.assertEqual(result["counterexample_hypotheses"],[m["components"][-1]["id"]])
+    def test_verified_reduction_requires_own_receipt(self):
+        m=self.fixture()
+        r=m["components"][0]
+        r["status"]="verified"
+        with self.assertRaises(ValueError):
+            plan(m,self.root)
+        r["lean_source"]=self.file("Reduction.lean",b"example")
+        r["verification"]={"source_sha256":r["lean_source"]["sha256"],"statement_sha256":hashlib.sha256(r["statement"].encode()).hexdigest(),"verdict":"pass","statement_match":True,"axiom_policy_pass":True,"declaration":"example","toolchain":"leanprover/lean4:v4.19.0","checked_at":"2026-12-29T00:00:00Z","checker_url":"https://example.invalid/check","head_sha":"a"*40}
+        result=plan(m,self.root)
+        self.assertEqual(result["components"][0]["status"],"verified")
+        self.assertEqual(len(result["open_obligations"]),1)
+
 if __name__=="__main__":unittest.main()
 

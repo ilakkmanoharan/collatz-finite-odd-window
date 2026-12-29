@@ -50,6 +50,20 @@ def valid_branch(base):
                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=False)
     return result.returncode == 0 and result.stdout.decode().rstrip("\n") == base
 
+def check_verification(root, item):
+    """Validate receipt metadata for the exact reduction or proof, not truth."""
+    cid = item["id"]
+    e = item.get("verification", {})
+    src = checked_file(root, item.get("lean_source"))
+    require(src.suffix == ".lean", f"not a Lean file: {cid}")
+    require(e.get("source_sha256") == item["lean_source"]["sha256"], f"wrong checked bytes: {cid}")
+    require(e.get("statement_sha256") == hashlib.sha256(item["statement"].encode()).hexdigest(), f"statement hash mismatch: {cid}")
+    require(e.get("verdict") == "pass" and e.get("statement_match") is True and e.get("axiom_policy_pass") is True, f"verification incomplete: {cid}")
+    require(all(isinstance(e.get(k), str) and e[k].strip() for k in ("declaration","toolchain","checked_at","checker_url")), f"incomplete receipt: {cid}")
+    require(PIN.fullmatch(e["toolchain"]), f"immutable Lean toolchain pin required: {cid}")
+    require(SHA.fullmatch(e.get("head_sha", "")), f"missing verified commit: {cid}")
+    require(e["checker_url"].startswith("https://"), f"invalid checker URL: {cid}")
+
 def plan(manifest, root, base="main"):
     """Validated plan, not observed PRs. All evidence must subsequently be read live."""
     require(manifest.get("schema") == "lemmapilot.lemma-batch.v2", "wrong schema")
@@ -83,24 +97,20 @@ def plan(manifest, root, base="main"):
         if kind == "proof":
             require(item["statement"] == by_id[parent]["statement"], f"proof statement differs from hypothesis: {cid}")
             if item["status"] == "verified":
-                e = item.get("verification", {})
-                src = checked_file(root, item.get("lean_source"))
-                require(src.suffix == ".lean", f"not a Lean file: {cid}")
-                require(e.get("source_sha256") == item["lean_source"]["sha256"], f"wrong checked bytes: {cid}")
-                require(e.get("statement_sha256") == hashlib.sha256(item["statement"].encode()).hexdigest(), f"statement hash mismatch: {cid}")
-                require(e.get("verdict") == "pass" and e.get("statement_match") is True and e.get("axiom_policy_pass") is True, f"verification incomplete: {cid}")
-                require(all(isinstance(e.get(k), str) and e[k].strip() for k in ("declaration","toolchain","checked_at","checker_url")), f"incomplete receipt: {cid}")
-                require(PIN.fullmatch(e["toolchain"]), f"immutable Lean toolchain pin required: {cid}")
-                require(SHA.fullmatch(e.get("head_sha", "")), f"missing verified commit: {cid}")
-                require(e["checker_url"].startswith("https://"), f"invalid checker URL: {cid}")
+                check_verification(root, item)
         elif item["status"] == "verified":
-            require(any(x["kind"] == "proof" and x["parent_id"] == cid and x["status"] == "verified" for x in items) if kind == "hypothesis" else False, f"unsupported verified status: {cid}")
+            if kind == "reduction":
+                check_verification(root, item)
+            else:
+                require(any(x["kind"]=="proof" and x["parent_id"]==cid and x["status"]=="verified" for x in items), f"unsupported verified hypothesis: {cid}")
     reductions = [x for x in items if x["kind"] == "reduction"]
     require(reductions, "at least one reduction required")
     for r in reductions:
         require(any(x["kind"] == "hypothesis" and x["parent_id"] == r["id"] for x in items), f"reduction has no hypothesis: {r['id']}")
     for h in (x for x in items if x["kind"] == "hypothesis"):
-        require(any(x["kind"] == "proof" and x["parent_id"] == h["id"] for x in items) or h["status"] in {"open","conditional","candidate"}, f"missing proof or open obligation: {h['id']}")
+        children = [x for x in items if x["kind"]=="proof" and x["parent_id"]==h["id"]]
+        require(children or h["status"] in {"open","conditional","candidate","counterexample"}, f"missing proof or open obligation: {h['id']}")
+        require(h["status"] != "counterexample" or not any(x["status"] == "verified" for x in children), f"contradictory hypothesis status: {h['id']}")
     order, remaining = [], set(by_id)
     while remaining:
         ready = sorted(cid for cid in remaining if set(by_id[cid].get("depends_on", [])) <= set(order) and (by_id[cid]["parent_id"] == lid or by_id[cid]["parent_id"] in order))
@@ -115,7 +125,7 @@ def plan(manifest, root, base="main"):
         require(all(x["head"] != head for x in stack), "case-insensitive branch collision")
         stack.append({"id":cid,"kind":item["kind"],"base":predecessor,"head":head,"paper_id":item["paper"]["id"],"status":item["status"],"draft":False})
         predecessor = head
-    return {"lemma_id":lid,"classification":manifest["classification"],"components":stack,"batch":{"base":base,"head":"batch/"+lid.lower(),"integration_tip":predecessor,"paper_id":manifest["parent_paper"]["id"],"draft":False},"open_obligations":[x["id"] for x in items if x["kind"]=="hypothesis" and not any(p["kind"]=="proof" and p["parent_id"]==x["id"] and p["status"]=="verified" for p in items)],"caveat":"Plan/receipt shape only. Independently read exact GitHub PR, checker and venue results; never infer publication or verification from JSON."}
+    return {"lemma_id":lid,"classification":manifest["classification"],"components":stack,"batch":{"base":base,"head":"batch/"+lid.lower(),"integration_tip":predecessor,"paper_id":manifest["parent_paper"]["id"],"draft":False},"open_obligations":[x["id"] for x in items if x["kind"]=="hypothesis" and x["status"]!="counterexample" and not any(p["kind"]=="proof" and p["parent_id"]==x["id"] and p["status"]=="verified" for p in items)],"counterexample_hypotheses":[x["id"] for x in items if x["kind"]=="hypothesis" and x["status"]=="counterexample"],"caveat":"Plan/receipt shape only. Independently read exact GitHub PR, checker and venue results; never infer publication or verification from JSON."}
 
 def main():
     p=argparse.ArgumentParser()
