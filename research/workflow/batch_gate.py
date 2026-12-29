@@ -117,6 +117,13 @@ def plan(manifest, root, base="main"):
         require(ready, "cycle in component dependencies")
         order.extend(ready)
         remaining.difference_update(ready)
+    # The external stack base must be distinct from every generated ref.
+    # Otherwise a first component can target itself, the parent can target
+    # itself, or the stack can cycle back through a later component.
+    generated = {"research/" + cid.lower() for cid in order}
+    generated.add("batch/" + lid.lower())
+    require(base.casefold() not in {ref.casefold() for ref in generated},
+            "stack base collides with a generated component or integration branch")
     stack = []
     predecessor = base
     for cid in order:
@@ -125,7 +132,7 @@ def plan(manifest, root, base="main"):
         require(all(x["head"] != head for x in stack), "case-insensitive branch collision")
         stack.append({"id":cid,"kind":item["kind"],"base":predecessor,"head":head,"paper_id":item["paper"]["id"],"status":item["status"],"draft":False})
         predecessor = head
-    return {"lemma_id":lid,"classification":manifest["classification"],"components":stack,"batch":{"base":base,"head":"batch/"+lid.lower(),"integration_tip":predecessor,"paper_id":manifest["parent_paper"]["id"],"draft":False},"open_obligations":[x["id"] for x in items if x["kind"]=="hypothesis" and x["status"]!="counterexample" and not any(p["kind"]=="proof" and p["parent_id"]==x["id"] and p["status"]=="verified" for p in items)],"counterexample_hypotheses":[x["id"] for x in items if x["kind"]=="hypothesis" and x["status"]=="counterexample"],"caveat":"Plan/receipt shape only. Independently read exact GitHub PR, checker and venue results; never infer publication or verification from JSON."}
+    return {"lemma_id":lid,"classification":manifest["classification"],"components":stack,"batch":{"base":base,"head":"batch/"+lid.lower(),"integration_tip":predecessor,"paper_id":manifest["parent_paper"]["id"],"draft":False},"open_obligations":[x["id"] for x in items if x["kind"]=="hypothesis" and not any(p["kind"]=="proof" and p["parent_id"]==x["id"] and p["status"]=="verified" for p in items)],"counterexample_hypotheses":[x["id"] for x in items if x["kind"]=="hypothesis" and x["status"]=="counterexample"],"caveat":"Plan/receipt shape only. Counterexample labels are unverified metadata and do not clear open obligations. Independently read exact GitHub PR, checker and venue results; never infer publication or verification from JSON."}
 
 def main():
     p=argparse.ArgumentParser()
