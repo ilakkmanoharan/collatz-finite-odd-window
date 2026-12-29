@@ -1,0 +1,16 @@
+{
+  "schema": "lemmapilot.repository-operations.v1",
+  "repository": "ilakkmanoharan/collatz-finite-odd-window",
+  "visibility": "public",
+  "role": "research",
+  "official_submission_writer": "LemmaPilot PR Watch Police Automation",
+  "discovery_worker": "LemmaPilot Expressway",
+  "reconciler": "Verified Proof Delivery Reconciliation",
+  "publication_worker": "Research Publication Pipeline",
+  "paid_overage_usd": 0,
+  "private_release_default": "deny",
+  "backup_mode": "no-dedicated-pair-in-scope",
+  "lean_verification": "exact-pinned-checker-required",
+  "upstream_delivery": "central-writer-only",
+  "new_scheduled_actions": false
+}

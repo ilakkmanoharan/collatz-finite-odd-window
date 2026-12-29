@@ -1,0 +1,35 @@
+import hashlib
+import tempfile
+import unittest
+from pathlib import Path
+from batch_gate import plan
+
+class Tests(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory()
+        self.root=Path(self.tmp.name)
+        self.lid="T-demo.A01.Q01.L01"
+    def tearDown(self):
+        self.tmp.cleanup()
+    def file(self,name,content):
+        (self.root/name).write_bytes(content)
+        return {"path":name,"sha256":hashlib.sha256(content).hexdigest()}
+    def paper(self,name):
+        return {"id":name,"source":self.file(name+".md",b"synthetic fixture"),"pdf":self.file(name+".pdf",b"%PDF-1.4\nfixture"),"reviewed":True}
+    def fixture(self):
+        l=self.lid;r=l+".R01";h=r+".H01";p=h+".P01"
+        return {"schema":"lemmapilot.lemma-batch.v2","theory_id":"T-demo","area_id":"A01","question_id":"Q01","lemma_id":l,"classification":"private","parent_paper":self.paper("parent"),"components":[{"id":r,"kind":"reduction","parent_id":l,"statement":"reduce","status":"open","paper":self.paper("r")},{"id":h,"kind":"hypothesis","parent_id":r,"statement":"example","status":"open","paper":self.paper("h")},{"id":p,"kind":"proof","parent_id":h,"statement":"example","status":"candidate","paper":self.paper("p")}]}
+    def test_stack(self):
+        x=plan(self.fixture(),self.root);self.assertEqual([c["kind"] for c in x["components"]],["reduction","hypothesis","proof"]);self.assertEqual(x["batch"]["integration_tip"],x["components"][-1]["head"]);self.assertEqual(len(x["open_obligations"]),1)
+    def test_unverified(self):
+        m=self.fixture();m["components"][-1]["status"]="verified";self.assertRaises(ValueError,plan,m,self.root)
+    def test_duplicate(self):
+        m=self.fixture();m["components"][-1]["paper"]=m["components"][0]["paper"];self.assertRaises(ValueError,plan,m,self.root)
+    def test_cycle(self):
+        m=self.fixture();m["components"][0]["depends_on"]=[m["components"][-1]["id"]];self.assertRaises(ValueError,plan,m,self.root)
+    def test_tamper(self):
+        m=self.fixture();(self.root/"parent.md").write_text("changed");self.assertRaises(ValueError,plan,m,self.root)
+    def test_statement(self):
+        m=self.fixture();m["components"][-1]["statement"]="weakened";self.assertRaises(ValueError,plan,m,self.root)
+
+if __name__=="__main__":unittest.main()
