@@ -1,0 +1,94 @@
+{
+  "schema": "lemmapilot.lemma-batch.v2",
+  "theory_id": "COLLATZ-GFG",
+  "area_id": "FDA-M3",
+  "question_id": "CSAD-18-R3-cycle-exclusion",
+  "lemma_id": "CSAD-18.R3.H3",
+  "classification": "public-safe",
+  "parent_paper": {
+    "id": "CSAD-18.R3.H3-v0.1",
+    "source": {
+      "path": "manuscript.md",
+      "sha256": "ef1b9996d76f9f8da3f1766dc77e17ff61c7d7083a75473828009f71ccec483b"
+    },
+    "pdf": {
+      "path": "Research_Paper.pdf",
+      "sha256": "090ba96afe84a9e81b528189e82e8820fd88ef47439a8eff657fce94bf8e6d5f"
+    },
+    "reviewed": true
+  },
+  "components": [
+    {
+      "id": "CSAD-18.R3.H3.R1",
+      "kind": "reduction",
+      "parent_id": "CSAD-18.R3.H3",
+      "depends_on": [],
+      "status": "conditional",
+      "statement": "For a hypothetical positive simple shortcut cycle with minimum n≥2, period k>0, and o odd inputs, n mod 12=7 or 11 and (n−4)((2^k)^9−(3^o)^9)≤3o(3^o)^9.",
+      "paper": {
+        "id": "CSAD-18.R3.H3.R1-review-v0.1",
+        "source": {
+          "path": "companion/proof.md",
+          "sha256": "04097a7b44bdb2dfdc5bc5873ebe519b56ba286c9e9e3cf81dc094d0b6152988"
+        },
+        "pdf": {
+          "path": "companion/proof.pdf",
+          "sha256": "033aadc708325dd5060d835e811e7af8c371e265874c976e20de42f2aadacdb0"
+        },
+        "reviewed": true
+      },
+      "lean_source": {
+        "path": "lean/WheelHelpers.lean",
+        "sha256": "e6cbd864ce2c2c631eca3887271dee049461c7ec2fa2bac75d17ace31a5d638f"
+      },
+      "verification_scope": "Analytical; exact Lean helpers are unexecuted and axioms unobserved."
+    },
+    {
+      "id": "CSAD-18.R3.H3.R1.H1",
+      "kind": "hypothesis",
+      "parent_id": "CSAD-18.R3.H3.R1",
+      "depends_on": [
+        "CSAD-18.R3.H3.R1"
+      ],
+      "status": "candidate",
+      "statement": "With the analytic caps, every possible minimum of a nontrivial simple shortcut cycle of period ≤40000 has first descent within 10000 shortcut steps.",
+      "paper": {
+        "id": "CSAD-18.R3.H3.R1.H1-review-v0.1",
+        "source": {
+          "path": "companion/finite-certificate.md",
+          "sha256": "d029bde4d054f89f9ca25aa3196938f53c041cad2b145125baba91a48dbb4bcf"
+        },
+        "pdf": {
+          "path": "companion/finite-certificate.pdf",
+          "sha256": "aad7722b38d83c3fd2706888aa00823e6d5dd3e0f4aa6693bcdbf2227c16fb4d"
+        },
+        "reviewed": true
+      },
+      "computational_evidence": [
+        {
+          "path": "experiments/wheel.py",
+          "sha256": "dcb2702224db55af8c3e99a8b80813f72c74ca281f8c662b89331606e0308f4f"
+        },
+        {
+          "path": "tests/test_wheel.py",
+          "sha256": "55dfbc3e97adf7f93af287504eb6edeb134a9c2b1ae327aaf10296547b13f09c"
+        },
+        {
+          "path": "evidence/results.json",
+          "sha256": "36ad3c58924536e5c6009d999b8728c0ae15dd45159c9bbe81d8c0d5876a16fa"
+        },
+        {
+          "path": "evidence/extension-results.json",
+          "sha256": "561d3cdfeff1297f8e46823ddfaeb56adc0e25fb8471ad516b417e7960c1f4cb"
+        }
+      ],
+      "verification_scope": "Exact Python 6 tests, 47,632,364 distinct candidate minima, 0 nonclearing; NOT Lean verification."
+    }
+  ],
+  "publication": "Single parent scholarly record; modular components reviewed together, no duplicate venue record.",
+  "open_obligations": [
+    "Full exact Lean theorem and axiom audit",
+    "Global simple-cycle and drift exclusion",
+    "Official registration/eligibility absent; no send."
+  ]
+}

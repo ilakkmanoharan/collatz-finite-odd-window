@@ -1,0 +1,53 @@
+{
+  "period_screen": {
+    "max_period_screened": 40000,
+    "old_cap_max": [
+      24727,
+      15601,
+      285809786
+    ],
+    "wheel_cap_max": [
+      24727,
+      15601,
+      285794189
+    ],
+    "largest_old_minus_wheel": [
+      39968,
+      25217,
+      19568418,
+      25192
+    ],
+    "first_not_covered": [
+      23673,
+      14936,
+      80490049,
+      80475118,
+      80475115
+    ],
+    "consecutive_periods_covered": 23672,
+    "periods_covered": 39998,
+    "uncovered_periods": [
+      [
+        23673,
+        14936,
+        80475115
+      ],
+      [
+        24727,
+        15601,
+        285794183
+      ]
+    ]
+  },
+  "minimum_replay": {
+    "inclusive_minimum_start": 2,
+    "exclusive_minimum_cutoff": 67108864,
+    "max_steps": 10000,
+    "candidate_minima": 11184810,
+    "descent_steps": 111519074,
+    "max_first_descent": 305,
+    "first_max_witness": 64040575,
+    "nonclearing_count": 0,
+    "nonclearing_seeds": []
+  }
+}
