@@ -1,0 +1,50 @@
+{
+  "schema": "lemmapilot.topic.catalog.v1",
+  "theory_id": "COLLATZ-FINITE-ODD-WINDOW",
+  "priority": 2,
+  "as_of": "2026-12-29",
+  "scope": "Finite odd-count certificates only; universal Collatz descent remains open.",
+  "areas": [
+    {
+      "id": "finite-window",
+      "research_question": "When does an odd-count window certify descent?",
+      "lemmas": [
+        {
+          "id": "dyadic_window_forces_below",
+          "status": "historical-proof-reported",
+          "declaration": "CollatzOddArithmetic.dyadic_window_forces_below",
+          "statement": "For x < 500*2^k and O_(1200k)(x) <= 756*k, some j <= 1200k has T^j(x) < 500.",
+          "historical_evidence": "https://github.com/ilakkmanoharan/open-math-agents/tree/7c0a1aeb430f197a16e53803c454eecb03b96148/research/collatz-odd-window",
+          "next_action": "Reconcile exact proof head, axiom audit and current eligible official registration before delivery."
+        },
+        {
+          "id": "positive_window_forces_descent",
+          "status": "historical-proof-reported",
+          "declaration": "CollatzOddArithmetic.positive_window_forces_descent",
+          "statement": "For x >= 500, k>0 and O_(1200k)(x) <= 756*k, some j <= 1200k has T^j(x)<x.",
+          "next_action": "Check whether a distinct eligible exact target exists; do not duplicate existing proof."
+        },
+        {
+          "id": "universal-window",
+          "status": "open",
+          "statement": "Every positive seed requiring descent admits a qualifying finite window, or a separate valid universal descent certificate.",
+          "reductions": [
+            {
+              "id": "universal-window.R1",
+              "hypotheses": [
+                {
+                  "id": "universal-window.R1.H1",
+                  "status": "open",
+                  "statement": "Establish uniform existence of such a window or exclude surviving exceptional paths."
+                }
+              ]
+            }
+          ],
+          "next_action": "Work on exact arithmetic obstruction; finite checks are not universal proof."
+        }
+      ]
+    }
+  ],
+  "source": "See repository README/current roadmap and exact PR heads; this catalog is initial, not full historical reconciliation.",
+  "executor": "Central hourly PR Watch; eligible verified missing receipts first, Yang–Mills first research priority, this topic second; no additional worker."
+}

@@ -14,3 +14,9 @@ Apply to every substantive owner research task, conjecture, reduction, lemma, co
 8. **Definition of done.** A milestone is complete only when its mathematical investigation and sources are documented, eligible proofs actually verified, relevant primary archives and backups checked, PRs and suitable venues processed, receipts verified and outstanding blockers/next steps stated. Track unfinished retrospective obligations explicitly; do not report full completion if any remain.
 
 Canonical publication identity: Ilakkuvaselvi Manoharan, ORCID https://orcid.org/0009-0008-8073-5416. Scholar https://scholar.google.com/citations?user=15tm5G8AAAAJ. Respect collaborative bylines and confidential authoring. Follow repository-specific and upstream rules; this is an owner-research workflow, not a reason to transfer unrelated content or change upstream policy.
+
+
+<!-- lemmapilot-workflow-rollout-20261229:start -->
+## Unified research workflow — owner directive, 2026-12-29
+Follow [Rulebook](research/workflow/RULEBOOK.md), [Specification](research/workflow/SPECIFICATION.md), [Flowchart](research/workflow/FLOWCHART.md), and [implementation guide](research/workflow/README.md). These supersede earlier one-paper-only interpretations for new meaningful atoms: parent lemma paper and one integration PR plus meaningful atomic companion papers and stacked component PRs. Preserve existing history, exact check evidence, eligibility and privacy. Role: priority-2 topic lab. The central hourly cloud PR Watch is the sole official submission writer; no new paid API/Actions jobs, duplicated proofs, or private disclosures. Read [active catalog](research/COLLATZ-FINITE-ODD-WINDOW/CATALOG.md). Reconcile current heads and continue exact substantive atomic research, not duplicate paper/PR creation.
+<!-- lemmapilot-workflow-rollout-20261229:end -->
