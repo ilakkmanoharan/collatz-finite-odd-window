@@ -9,36 +9,6 @@
       "sha256": "974597b5593ed0e1233b7e87ab27532db915203c85bb1dc811770fc88f3189d6"
     },
     {
-      "path": "research/CSAD-18/extension-R3-H3/HYPOTHESES.md",
-      "git_blob": "776258a0488878800f7ec669c10576bbba2d4486",
-      "sha256": "514484fa9ab2114f5c0a74e2919dee94daafe4190c556b581116537b2b4bf4fc"
-    },
-    {
-      "path": "research/CSAD-18/extension-R3-H3/MANIFEST.json",
-      "git_blob": "db114a265942d4d897f78ed9735f143fdce02e32",
-      "sha256": "25a4fd83f7a7d32a83fdfbe06f6a75af8329a45fac9ede19469c7b36fc136700"
-    },
-    {
-      "path": "research/CSAD-18/extension-R3-H3/README.md",
-      "git_blob": "b9a404e36eaea58b71c12960e0c38a6734f5d65e",
-      "sha256": "68feea38c4df23f17004abe0790d987e9280b93bf638f1d07a94a662b9af3628"
-    },
-    {
-      "path": "research/CSAD-18/extension-R3-H3/Research_Paper.pdf",
-      "git_blob": "5b5a1fca0c4c133b9aec5b387390d5b9b397d89c",
-      "sha256": "090ba96afe84a9e81b528189e82e8820fd88ef47439a8eff657fce94bf8e6d5f"
-    },
-    {
-      "path": "research/CSAD-18/extension-R3-H3/SHA256SUMS",
-      "git_blob": "9ae426fb4b70eefb664ed04b95e7bb8e16c9ee1c",
-      "sha256": "3e4522d7b264a29493fe25363a2f39d4b9e088d174ef958cfe1d4b14e31fff3d"
-    },
-    {
-      "path": "research/CSAD-18/extension-R3-H3/VERIFICATION_MATRIX.md",
-      "git_blob": "a9e222cb77366329ba175d0401977b8dd7f32c4d",
-      "sha256": "db87a441bd695da783615de60fb7e4a9943ef87aa7d1dc66c94601437125df85"
-    },
-    {
       "path": "research/CSAD-18/extension-R3-H3/companion/finite-certificate.md",
       "git_blob": "1ce5593c1f99ddad829ecb5a74768f0c16e47775",
       "sha256": "d029bde4d054f89f9ca25aa3196938f53c041cad2b145125baba91a48dbb4bcf"
@@ -74,9 +44,9 @@
       "sha256": "dcb2702224db55af8c3e99a8b80813f72c74ca281f8c662b89331606e0308f4f"
     },
     {
-      "path": "research/CSAD-18/extension-R3-H3/lean/WheelHelpers.lean",
-      "git_blob": "1dffd73db8c9c7381b3e72f3c24562d8d5fd2101",
-      "sha256": "e6cbd864ce2c2c631eca3887271dee049461c7ec2fa2bac75d17ace31a5d638f"
+      "path": "research/CSAD-18/extension-R3-H3/HYPOTHESES.md",
+      "git_blob": "776258a0488878800f7ec669c10576bbba2d4486",
+      "sha256": "514484fa9ab2114f5c0a74e2919dee94daafe4190c556b581116537b2b4bf4fc"
     },
     {
       "path": "research/CSAD-18/extension-R3-H3/lean/lean-toolchain",
@@ -84,17 +54,59 @@
       "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
     },
     {
+      "path": "research/CSAD-18/extension-R3-H3/lean/WheelHelpers.lean",
+      "git_blob": "1dffd73db8c9c7381b3e72f3c24562d8d5fd2101",
+      "sha256": "e6cbd864ce2c2c631eca3887271dee049461c7ec2fa2bac75d17ace31a5d638f"
+    },
+    {
+      "path": "research/CSAD-18/extension-R3-H3/MANIFEST.json",
+      "git_blob": "db114a265942d4d897f78ed9735f143fdce02e32",
+      "sha256": "25a4fd83f7a7d32a83fdfbe06f6a75af8329a45fac9ede19469c7b36fc136700"
+    },
+    {
       "path": "research/CSAD-18/extension-R3-H3/manuscript.md",
       "git_blob": "72d78f36a40c9b55b383df1dfeeeb3c67a450a94",
       "sha256": "ef1b9996d76f9f8da3f1766dc77e17ff61c7d7083a75473828009f71ccec483b"
     },
     {
+      "path": "research/CSAD-18/extension-R3-H3/PUBLICATION_RECEIPTS.md",
+      "git_blob": "bbf9426b86e897431851d8e9e0596e893a5b62e1",
+      "sha256": "23c92504f03d2cc0392e763d14240777aa9fa62ff35329dc2a9f4aa0a54f62e6"
+    },
+    {
+      "path": "research/CSAD-18/extension-R3-H3/README.md",
+      "git_blob": "b9a404e36eaea58b71c12960e0c38a6734f5d65e",
+      "sha256": "68feea38c4df23f17004abe0790d987e9280b93bf638f1d07a94a662b9af3628"
+    },
+    {
+      "path": "research/CSAD-18/extension-R3-H3/Research_Paper.pdf",
+      "git_blob": "5b5a1fca0c4c133b9aec5b387390d5b9b397d89c",
+      "sha256": "090ba96afe84a9e81b528189e82e8820fd88ef47439a8eff657fce94bf8e6d5f"
+    },
+    {
+      "path": "research/CSAD-18/extension-R3-H3/SHA256SUMS",
+      "git_blob": "5df759f0f621b51a0de7e950411187a56f178d96",
+      "sha256": "8d787936127c91b7909298395dd1e9c19d34af41117e52ca7ea50dd25ff60eff"
+    },
+    {
       "path": "research/CSAD-18/extension-R3-H3/tests/test_wheel.py",
       "git_blob": "cfe27c618852afa372e5b236d841f3a22452ad89",
       "sha256": "55dfbc3e97adf7f93af287504eb6edeb134a9c2b1ae327aaf10296547b13f09c"
+    },
+    {
+      "path": "research/CSAD-18/extension-R3-H3/VERIFICATION_MATRIX.md",
+      "git_blob": "a9e222cb77366329ba175d0401977b8dd7f32c4d",
+      "sha256": "db87a441bd695da783615de60fb7e4a9943ef87aa7d1dc66c94601437125df85"
     }
   ],
-  "status": "analytical and bounded Python; Lean helpers unexecuted; no official target, receipt or merge",
+  "status": "Analytical and bounded Python; five Lean helpers unexecuted; revised review traceability and venue register staged; no official target, receipt or merge. Current-head review/CI outstanding.",
   "original_public_audit": "https://github.com/ilakkmanoharan/ilak-conjectures/pull/83",
-  "public_safe_scope": "No private refs or raw logs; this matched packet is an owner archive, not an upstream submission."
+  "public_safe_scope": "No private refs or raw logs; this matched packet is an owner archive, not an upstream submission.",
+  "revision_history": [
+    {
+      "previous_checksum_blob": "9ae426fb4b70eefb664ed04b95e7bb8e16c9ee1c",
+      "previous_checksum_sha256": "3e4522d7b264a29493fe25363a2f39d4b9e088d174ef958cfe1d4b14e31fff3d",
+      "previous_archive_head": "22bc8ba88d81fef5356ca0c339e395b57177cce6"
+    }
+  ]
 }
