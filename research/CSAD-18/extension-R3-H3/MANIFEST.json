@@ -23,8 +23,8 @@
       "kind": "reduction",
       "parent_id": "CSAD-18.R3.H3",
       "depends_on": [],
-      "status": "conditional",
-      "statement": "For a hypothetical positive simple shortcut cycle with minimum n≥2, period k>0, and o odd inputs, n mod 12=7 or 11 and (n−4)((2^k)^9−(3^o)^9)≤3o(3^o)^9.",
+      "status": "verified",
+      "statement": "For a hypothetical positive simple shortcut cycle with minimum n≥2, period k>0, and o odd inputs, n mod 12=7 or 11, 3^o<2^k, and (n−4)((2^k)^9−(3^o)^9)≤3o(3^o)^9.",
       "paper": {
         "id": "CSAD-18.R3.H3.R1-review-v0.1",
         "source": {
@@ -38,10 +38,32 @@
         "reviewed": true
       },
       "lean_source": {
-        "path": "lean/WheelHelpers.lean",
-        "sha256": "e6cbd864ce2c2c631eca3887271dee049461c7ec2fa2bac75d17ace31a5d638f"
+        "path": "lean/WheelCycle.lean",
+        "sha256": "da11c6705497b17a672a8505adee599e6785aac3ab2d3195139ce2a10b219156"
       },
-      "verification_scope": "Analytical; exact Lean helpers are unexecuted and axioms unobserved."
+      "verification_scope": "Exact analytic R1 kernel PASS; derives orbit product, sorted wheel, local inequality and telescope; finite replay not kernel-checked.",
+      "verification": {
+        "source_sha256": "da11c6705497b17a672a8505adee599e6785aac3ab2d3195139ce2a10b219156",
+        "statement_sha256": "6177a9de9935c5cf0acdd22af58820e819af92e42a4425e568e066c074c1b307",
+        "verdict": "pass",
+        "statement_match": true,
+        "axiom_policy_pass": true,
+        "declaration": "CSAD18Wheel.simple_cycle_ninth_cap",
+        "toolchain": "leanprover/lean4:v4.19.0",
+        "checked_at": "2026-12-30T09:03:03Z",
+        "checker_url": "https://github.com/ilakkmanoharan/FractalDynamicsAtlas/blob/3d37423c010dba4a20b70d777b2f26b22687c855/research/CSAD-18/extension-R3-H3/evidence/lean-final-20261230.log",
+        "head_sha": "3d37423c010dba4a20b70d777b2f26b22687c855"
+      },
+      "dependencies": [
+        {
+          "path": "lean/WheelHelpers.lean",
+          "sha256": "deb782112c482b4c042515927588125da7a9a4cd87ca0287e4793718100dc90f"
+        },
+        {
+          "path": "../lean/DistinctCorrection.lean",
+          "sha256": "031bc3d4293b6347b8be3a2f1bf7be3a12cd0a09dcea5cdbd6a14f23f2a7f719"
+        }
+      ]
     },
     {
       "id": "CSAD-18.R3.H3.R1.H1",
@@ -87,8 +109,20 @@
   ],
   "publication": "Single parent scholarly record; modular components reviewed together, no duplicate venue record.",
   "open_obligations": [
-    "Full exact Lean theorem and axiom audit",
+    "Formal kernel certificate for complete bounded period scan and replay (R1.H1)",
     "Global simple-cycle and drift exclusion",
-    "Official registration/eligibility absent; no send."
-  ]
+    "Official registration/eligibility absent; no send.",
+    "Hosted CI, independent review, current branch gates and archive synchronization."
+  ],
+  "verification_addendum": {
+    "source": {
+      "path": "LEAN_VERIFICATION_ADDENDUM.md",
+      "sha256": "723c74f905fee80ef45bad8920ca1fa0d428f87bdf950ee5ca768daaf4187fbd"
+    },
+    "pdf": {
+      "path": "LEAN_VERIFICATION_ADDENDUM.pdf",
+      "sha256": "0e9d0e4cd165c529113d5c92e1036660ddf7f4ea661b39b78123343ee0bb78c3"
+    },
+    "scope": "Dated supplement, not new scholarly record"
+  }
 }

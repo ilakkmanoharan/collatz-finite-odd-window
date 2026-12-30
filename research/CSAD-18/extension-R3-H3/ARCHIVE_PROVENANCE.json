@@ -108,5 +108,72 @@
       "previous_checksum_sha256": "3e4522d7b264a29493fe25363a2f39d4b9e088d174ef958cfe1d4b14e31fff3d",
       "previous_archive_head": "22bc8ba88d81fef5356ca0c339e395b57177cce6"
     }
-  ]
+  ],
+  "verification_correction": {
+    "canonical_pr": "https://github.com/ilakkmanoharan/FractalDynamicsAtlas/pull/64",
+    "canonical_head": "592d3c455452fcd27aa08b739b9502c401d5cdb0",
+    "scope": "Latest exact-source owner archive correction, not an independent upstream delivery; prior file list records old historical packet.",
+    "files": [
+      {
+        "path": "research/CSAD-18/extension-R3-H3/lean/WheelHelpers.lean",
+        "git_blob": "65ba59486e6798d61393c2f95e092a65d6481775"
+      },
+      {
+        "path": "research/CSAD-18/extension-R3-H3/lean/WheelCycle.lean",
+        "git_blob": "016160291cecc3bf1ef905fa445266f16ea46a75"
+      },
+      {
+        "path": "research/CSAD-18/extension-R3-H3/evidence/lean-final-20261230.log",
+        "git_blob": "16d0e3db9c6de1f666f4f677ce22268e69f62cc8"
+      },
+      {
+        "path": "research/CSAD-18/extension-R3-H3/evidence/lean-repair-history-20261230.log",
+        "git_blob": "1e3152cd07fda4c86f5ca5334dec2d044ac8e70c"
+      },
+      {
+        "path": "research/CSAD-18/extension-R3-H3/LEAN_VERIFICATION_ADDENDUM.md",
+        "git_blob": "6ee3cfe348ff971f43135eab7302bae9bf332946"
+      },
+      {
+        "path": "research/CSAD-18/extension-R3-H3/LEAN_VERIFICATION_ADDENDUM.pdf",
+        "git_blob": "f1a7a5fcbaaa60702f711ed60dfb1f5886a07d3b"
+      },
+      {
+        "path": "research/CSAD-18/extension-R3-H3/MANIFEST.json",
+        "git_blob": "ebebc661caafddcff7fc508f0b83b6d847dfcaa3"
+      },
+      {
+        "path": "research/CSAD-18/extension-R3-H3/SHA256SUMS",
+        "git_blob": "ee035d030744b7bc2957bd6065a962b3b550460d"
+      },
+      {
+        "path": "research/CSAD-18/extension-R3-H3/BATCH_REGISTRATION.json",
+        "git_blob": "f7d7573f6e96b9d784741fc9648d88ff1d75f8a0"
+      },
+      {
+        "path": "research/CSAD-18/extension-R3-H3/VERIFICATION_MATRIX.md",
+        "git_blob": "3b326a377ef06c0eb414393d754a729fa93f3622"
+      },
+      {
+        "path": "research/CSAD-18/extension-R3-H3/HYPOTHESES.md",
+        "git_blob": "06df0149d516ac88cf6c38750b0248fd51b53359"
+      },
+      {
+        "path": "research/CSAD-18/extension-R3-H3/README.md",
+        "git_blob": "a532024c942b91c301e483216359d7be97566ff4"
+      },
+      {
+        "path": "research/CSAD-18/extension-R3-H3/PUBLICATION_RECEIPTS.md",
+        "git_blob": "3eb49fcd20c44754c391a22bf05f8e52fab15d24"
+      },
+      {
+        "path": "research/CSAD-18/extension-R3-H3/CHECKER_STATUS.md",
+        "git_blob": "8c5446608d50cdd986d02df0625b520c78272fb8"
+      }
+    ],
+    "dependency": {
+      "path": "research/CSAD-18/lean/DistinctCorrection.lean",
+      "git_blob": "b17a30be524389299e419f5d71165d9085a74ba8"
+    }
+  }
 }

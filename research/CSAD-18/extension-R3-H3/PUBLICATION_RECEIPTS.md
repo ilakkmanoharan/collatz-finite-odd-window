@@ -20,3 +20,12 @@ Observed 2026-12-29; one canonical parent paper, modular review components. Publ
 | ORCID / Scholar / indexing services | No new scholarly publication/DOI or observed indexing. | Reconcile only actual venue record. |
 
 Private primary review and passive backup paths are maintained exclusively in private custody; do not expose them in public metadata. Global proof and all Lean formal verification still open.
+
+## 2026-12-30 verification update (supersedes the prior unexecuted status)
+
+- **R1 analytic cap: Lean kernel PASS.** Exact `CSAD18Wheel.simple_cycle_ninth_cap` in `lean/WheelCycle.lean` proves the residue condition, strict cycle gap and ninth-power cap from the paper's finite-period assumptions, actual shortcut orbit, pairwise distinctness and minimum. The source reuses and replays the historical DistinctCorrection module at the same pinned Lean 4.19.0 Std toolchain (commit 6caaee842e94). 17 helper and 9 cycle integration theorems accepted, 27 original dependency declarations replayed. Axiom output only propext, Classical.choice, Quot.sound or subsets; no sorryAx in accepted output. Two original proof errors repaired; earlier failed attempts are preserved in `evidence/lean-repair-history-20261230.log`.
+- Exact checked source commit: `3d37423c010dba4a20b70d777b2f26b22687c855`; [compiler/axiom log](https://github.com/ilakkmanoharan/FractalDynamicsAtlas/blob/3d37423c010dba4a20b70d777b2f26b22687c855/research/CSAD-18/extension-R3-H3/evidence/lean-final-20261230.log); dated [verification addendum](LEAN_VERIFICATION_ADDENDUM.md) and [PDF](LEAN_VERIFICATION_ADDENDUM.pdf) supplement the immutable original v0.1 paper. No hosted CI or independent review claimed.
+- **R1.H1 bounded enumeration remains Python, not Lean.** Six existing tests replayed and passed; previous 47,632,364 candidate minima and 474,921,407 steps remain historical exact computational evidence. Full kernel replay and universal Collatz/open drift/repeat exclusions remain open.
+- No eligible exact registered upstream target or verified official receipt identified. Do not merge independently of #61 and current review/security/CI/branch controls. Historical component heads remain ancestors; this parent-side proof repair preserves them.
+
+Existing owner archive PRs retain historical v0.1 packet until the dated verification correction is reconciled by the sole authorized worker. No new external submission or paper deposit inferred.

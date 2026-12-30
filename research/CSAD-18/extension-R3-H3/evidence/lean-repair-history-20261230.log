@@ -1,0 +1,98 @@
+Original candidate compiler exit 1:
+WheelHelpers.lean:31:39: error: unsolved goals
+n : Nat
+h : 1 < n
+h3 : n % 3 ≠ 0
+h1 : n ≤ T n
+h2 : n ≤ T (T n)
+ho : n % 2 ≠ 0
+hfour : n % 4 = 1
+hs : T n = (3 * n + 1) / 2
+hEven : T n % 2 = 0
+⊢ ¬(if n % 2 = 0 then n / 2 else (3 * n + 1) / 2) % 2 = 0 →
+    ((3 * if n % 2 = 0 then n / 2 else (3 * n + 1) / 2) + 1) / 2 = (if n % 2 = 0 then n / 2 else (3 * n + 1) / 2) / 2
+WheelHelpers.lean:42:21: error: unsolved goals
+x y : Nat
+h : y ≤ x
+⊢ x * (y * 3) + x = x * (y * 3 + 1)
+'CSAD18Wheel.odd_step_not_three' depends on axioms: [propext, Quot.sound]
+'CSAD18Wheel.step_preserves_not_three' depends on axioms: [propext, Quot.sound]
+'CSAD18Wheel.minimum_residue' depends on axioms: [propext, sorryAx, Quot.sound]
+'CSAD18Wheel.correction_ratio_antitone' depends on axioms: [propext, sorryAx]
+'CSAD18Wheel.lower_wheel_formula' depends on axioms: [propext, Quot.sound]
+Intermediate repair compiler exit 1:
+WheelHelpers.lean:45:6: error: simp made no progress
+WheelHelpers.lean:79:5: error: unknown tactic
+WheelHelpers.lean:78:27: error: unsolved goals
+n k : Nat
+hn : 1 < n
+hk : 0 < k
+hcycle : orbit n k = n
+hmin : ∀ (j : Nat), n ≤ orbit n j
+h1 : n ≤ T n
+h2 : n ≤ T (T n)
+⊢ n % 2 = 1
+WheelHelpers.lean:75:32: error: unsolved goals
+n k : Nat
+hn : 1 < n
+hk : 0 < k
+hcycle : orbit n k = n
+hmin : ∀ (j : Nat), n ≤ orbit n j
+h1 : n ≤ T n
+h2 : n ≤ T (T n)
+hodd : n % 2 = 1
+⊢ n % 12 = 7 ∨ n % 12 = 11
+'CSAD18Wheel.orbit_preserves_not_three' depends on axioms: [propext, Quot.sound]
+'CSAD18Wheel.odd_orbit_successors_not_three' depends on axioms: [propext, Quot.sound]
+'CSAD18Wheel.periodic_minimum_residue' depends on axioms: [sorryAx]
+'CSAD18Wheel.odd_step_not_three' depends on axioms: [propext, Quot.sound]
+'CSAD18Wheel.step_preserves_not_three' depends on axioms: [propext, Quot.sound]
+'CSAD18Wheel.minimum_residue' depends on axioms: [propext, Quot.sound]
+'CSAD18Wheel.correction_ratio_antitone' depends on axioms: [propext, sorryAx]
+'CSAD18Wheel.lower_wheel_formula' depends on axioms: [propext, Quot.sound]
+Intermediate Bernoulli proof compiler exit 1:
+WheelHelpers.lean:154:43: error: tactic 'rfl' failed, equality lhs
+  a * (a * a ^ k)
+is not definitionally equal to rhs
+  a ^ (k + 2)
+a k : Nat
+ih : k ≤ a → (a + 1) ^ k * (a - k) ≤ a ^ (k + 1)
+hk : k + 1 ≤ a
+d : Nat := a - (k + 1)
+hd : d ≤ a
+hsub : a - k = d + 1
+hstep : (a + 1) * (a - (k + 1)) ≤ a * (a - k)
+⊢ a * (a * a ^ k) = a ^ (k + 2)
+'CSAD18Wheel.reverse_bernoulli_nat' depends on axioms: [propext, sorryAx, Quot.sound]
+'CSAD18Wheel.local_ninth_power_bound' depends on axioms: [propext, sorryAx, Quot.sound]
+'CSAD18Wheel.wheel_gap' depends on axioms: [propext, Quot.sound]
+'CSAD18Wheel.wheel_two_gaps' depends on axioms: [propext, Quot.sound]
+'CSAD18Wheel.sorted_wheel_lower' depends on axioms: [propext, Quot.sound]
+'CSAD18Wheel.orbit_preserves_not_three' depends on axioms: [propext, Quot.sound]
+'CSAD18Wheel.odd_orbit_successors_not_three' depends on axioms: [propext, Quot.sound]
+'CSAD18Wheel.periodic_minimum_residue' depends on axioms: [propext, Quot.sound]
+'CSAD18Wheel.odd_step_not_three' depends on axioms: [propext, Quot.sound]
+'CSAD18Wheel.step_preserves_not_three' depends on axioms: [propext, Quot.sound]
+'CSAD18Wheel.minimum_residue' depends on axioms: [propext, Quot.sound]
+'CSAD18Wheel.correction_ratio_antitone' depends on axioms: [propext, Quot.sound]
+'CSAD18Wheel.lower_wheel_formula' depends on axioms: [propext, Quot.sound]
+Intermediate cycle integration compiler exit 1:
+WheelCycle.lean:74:6: error: type mismatch, term
+  hodd
+after simplification has type
+  ¬n % 2 = 0 : Prop
+but is expected to have type
+  n % 2 = 1 : Prop
+WheelCycle.lean:76:10: warning: `List.length_pos` has been deprecated: use `List.length_pos_iff` instead
+WheelCycle.lean:98:32: error: type mismatch, term
+  ho
+after simplification has type
+  f j % 2 = 1 : Prop
+but is expected to have type
+  ¬f j % 2 = 0 : Prop
+'CSAD18Wheel.orbit_matches' does not depend on any axioms
+'CSAD18Wheel.num_as_prod' depends on axioms: [propext]
+'CSAD18Wheel.den_as_prod' depends on axioms: [propext]
+'CSAD18Wheel.getD_eq' depends on axioms: [propext]
+'CSAD18Wheel.map_range_getD' depends on axioms: [propext, Quot.sound]
+'CSAD18Wheel.periodic_cycle_ninth_cap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -18,3 +18,7 @@ Source: [initial public staged archive](https://github.com/ilakkmanoharan/ilak-c
 All five candidate helpers need actual elaboration and permitted axiom audits at the same pinned source; then formalize sorted distinct odd-list bound, cycle-to-wheel link and product telescope. No official target or accepted verdict.
 
 | CSAD-18.R3.H3.R1.H1 | For shortcut periods 1–40000 intersect the cubic/ninth-power caps, take maximum admissible odd count and restrict minima to 7/11 mod12; finite replay candidates below 285794184 descend within 10000 steps. | Exact Python 6 tests, 47,632,364 candidate minima, 0 nonclearing; NOT Lean. Source extension-R3-H3/experiments/wheel.py blob 080cb9ea2889936efd12588aa995e6a4ef043aeb, SHA256 dcb2702224db55af8c3e99a8b80813f72c74ca281f8c662b89331606e0308f4f; two aggregate JSON result files and CHECKER_STATUS.md. Full formal certificate OPEN. |
+
+## 2026-12-30 correction — supersedes unexecuted extension status
+
+Exact R1 analytic cap is locally kernel-verified at canonical [PR #64](https://github.com/ilakkmanoharan/FractalDynamicsAtlas/pull/64), head `592d3c455452fcd27aa08b739b9502c401d5cdb0`. `CSAD18Wheel.simple_cycle_ninth_cap` derives the residue, strict gap, and ninth-power cap, with 26 extension declarations passing Lean 4.19.0 Std and 27 historical dependency declarations replayed. See [verification addendum](extension-R3-H3/LEAN_VERIFICATION_ADDENDUM.md) and exact compiler/axiom log. The R1.H1 finite screen is not kernel-verified; global Collatz remains open. No official target or submission receipt.
