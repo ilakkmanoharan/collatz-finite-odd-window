@@ -1,0 +1,12 @@
+{
+  "repository": "ilakkmanoharan/collatz-finite-odd-window",
+  "topic": "COLLATZ",
+  "role": "specialized-proof",
+  "visibility": "public",
+  "peer": null,
+  "raw_prompt_allowed_on_main": false,
+  "official_submission_writer": "existing central PR Watch only",
+  "new_scheduled_actions": false,
+  "paid_overage_usd": 0,
+  "activation": "staged-policy; no legacy authority transfer"
+}
