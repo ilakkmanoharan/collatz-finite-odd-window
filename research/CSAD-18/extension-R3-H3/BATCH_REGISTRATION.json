@@ -1,0 +1,40 @@
+{
+  "canonical_id": "CSAD-18.R3.H3",
+  "paper": "CSAD-18.R3.H3-v0.1",
+  "predecessor": {
+    "pr": 61,
+    "branch": "research/csad-18-distinct-correction-20261228",
+    "head": "35f03a98c17868ef3965bd139731a961a3b6f0e7"
+  },
+  "components": [
+    {
+      "id": "CSAD-18.R3.H3.R1",
+      "pr": 62,
+      "url": "https://github.com/ilakkmanoharan/FractalDynamicsAtlas/pull/62",
+      "head": "a7583ce29f6e313bb0d94f479782004bf25754e2",
+      "base": "research/csad-18-distinct-correction-20261228"
+    },
+    {
+      "id": "CSAD-18.R3.H3.R1.H1",
+      "pr": 63,
+      "url": "https://github.com/ilakkmanoharan/FractalDynamicsAtlas/pull/63",
+      "head": "dc83c39443f669c67dc60fd6f17e4fff770a5bc7",
+      "base": "research/csad-18.r3.h3.r1"
+    }
+  ],
+  "actual_gate": "Offline schema/file-hash gate passed with logical main base; branch names containing '/' rejected by gate CLI; live predecessor/ancestry checked separately.",
+  "lean": "R1 exact analytical theorem accepted locally; finite R1.H1 not Lean",
+  "axioms": "approved only",
+  "official_receipt": null,
+  "review_repairs": {
+    "source_head": "704fc528806552397159c18f0f0b630c039ad996",
+    "scope": "Metadata traceability, reproduction commands and per-venue record; proof/source/PDF bytes unchanged; no fresh kernel/axiom verdict."
+  },
+  "verification_repair": {
+    "parent_before": "ce6282edf3952ed1d7639290cd6b4e89aa26efb8",
+    "source_commit": "3d37423c010dba4a20b70d777b2f26b22687c855",
+    "source_sha256": "da11c6705497b17a672a8505adee599e6785aac3ab2d3195139ce2a10b219156",
+    "log": "https://github.com/ilakkmanoharan/FractalDynamicsAtlas/blob/3d37423c010dba4a20b70d777b2f26b22687c855/research/CSAD-18/extension-R3-H3/evidence/lean-final-20261230.log",
+    "scope": "26 checked extension declarations; 27 historical dependency declarations replayed; original component ancestry retained; no merge or official send."
+  }
+}

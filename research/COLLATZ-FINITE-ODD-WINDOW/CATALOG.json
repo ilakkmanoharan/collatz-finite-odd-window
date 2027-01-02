@@ -41,6 +41,14 @@
             }
           ],
           "next_action": "Work on exact arithmetic obstruction; finite checks are not universal proof."
+        },
+        {
+          "id": "CSAD-18.R3.H3",
+          "status": "conditional-analytic-bounded-computation",
+          "statement": "Ninth-power cycle minimum cap and exact finite exclusion for periods ≤40000; not a uniform odd-window certificate.",
+          "source": "research/CSAD-18/extension-R3-H3/manuscript.md",
+          "verification": "research/CSAD-18/extension-R3-H3/CHECKER_STATUS.md",
+          "next_action": "Formalize complete wheel/product telescope; global window and cycle exclusion remain open."
         }
       ]
     }
