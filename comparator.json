@@ -2,9 +2,15 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "CollatzOddArithmetic.dyadic_window_forces_below",
-    "CollatzOddArithmetic.positive_window_forces_descent"
+    "CollatzQuota.shortcut_clock",
+    "CollatzQuota.six_step_quota",
+    "CollatzQuota.odd_step_quota",
+    "CollatzQuota.exact_stopping_time",
+    "CollatzQuota.seeds_distinct",
+    "CollatzQuota.weighted_size",
+    "CollatzQuota.lower_size",
+    "CollatzQuota.stopping_time_bound"
   ],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+  "permitted_axioms": ["propext", "Quot.sound"]
 }
