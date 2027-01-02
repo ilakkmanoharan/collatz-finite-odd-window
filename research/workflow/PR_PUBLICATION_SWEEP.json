@@ -1,0 +1,351 @@
+{
+  "repository": "ilakkmanoharan/collatz-finite-odd-window",
+  "concept": "COLLATZ",
+  "role": "specialized-proof",
+  "target_path": "research/workflow/PR_PUBLICATION_SWEEP.json",
+  "status": "staged_not_deployed",
+  "writer": "existing central PR Watch only",
+  "native_scheduled_actions": false,
+  "private_master_projection_allowed": false,
+  "behavior": "read-only source/proof catalog scope",
+  "priority": [
+    {
+      "id": "lts",
+      "name": "LeftToSolve official",
+      "url": "https://lefttosolve.com/",
+      "lane": "formal",
+      "status": "candidate-unreviewed",
+      "counts_if_eligible": true,
+      "rank": 1,
+      "authorization": "existing conditional owner route approval; exact scope and current rules still required"
+    },
+    {
+      "id": "formal-conjectures",
+      "name": "Formal Conjectures",
+      "url": "https://github.com/google-deepmind/formal-conjectures",
+      "lane": "formal",
+      "status": "candidate-unreviewed",
+      "counts_if_eligible": true,
+      "rank": 2,
+      "authorization": "existing conditional owner route approval; exact scope and current rules still required"
+    },
+    {
+      "id": "formal-papers",
+      "name": "Formal Papers",
+      "url": "https://github.com/google-deepmind/formal-papers",
+      "lane": "formal",
+      "status": "candidate-unreviewed",
+      "counts_if_eligible": true,
+      "rank": 3,
+      "authorization": "existing conditional owner route approval; exact scope and current rules still required"
+    },
+    {
+      "id": "mathlib",
+      "name": "Mathlib",
+      "url": "https://github.com/leanprover-community/mathlib4",
+      "lane": "formal",
+      "status": "candidate-unreviewed",
+      "counts_if_eligible": true,
+      "rank": 4,
+      "authorization": "existing conditional owner route approval; exact scope and current rules still required"
+    },
+    {
+      "id": "cslib-frontier",
+      "name": "CSLib Frontier",
+      "lane": "formal",
+      "status": "owner-requested candidate; live scope/approval verification required",
+      "counts_if_eligible": true,
+      "rank": 5,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "cslib-core",
+      "name": "CSLib Core",
+      "lane": "formal",
+      "status": "owner-requested candidate; live scope/approval verification required",
+      "counts_if_eligible": true,
+      "rank": 6,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "scilayer",
+      "name": "SciLayer",
+      "url": "https://sci-layer.vercel.app/",
+      "lane": "owner-preprint",
+      "status": "candidate-unreviewed",
+      "counts_if_eligible": false,
+      "rank": 7,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "hal",
+      "name": "HAL",
+      "url": "https://hal.science/",
+      "lane": "archive",
+      "status": "candidate-unreviewed",
+      "counts_if_eligible": true,
+      "rank": 8,
+      "authorization": "existing conditional owner route approval; exact scope and current rules still required"
+    },
+    {
+      "id": "alphaxiv",
+      "name": "alphaXiv",
+      "url": "https://www.alphaxiv.org/",
+      "lane": "preprint",
+      "status": "candidate-unreviewed",
+      "counts_if_eligible": true,
+      "rank": 9,
+      "authorization": "existing conditional owner route approval; exact scope and current rules still required"
+    },
+    {
+      "id": "arxiv",
+      "name": "arXiv",
+      "url": "https://arxiv.org/",
+      "lane": "preprint",
+      "status": "candidate-unreviewed",
+      "counts_if_eligible": true,
+      "rank": 10,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "zenodo",
+      "name": "Zenodo",
+      "url": "https://zenodo.org/",
+      "lane": "archive",
+      "status": "candidate-unreviewed",
+      "counts_if_eligible": true,
+      "rank": 11,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "figshare",
+      "name": "Figshare",
+      "url": "https://figshare.com/",
+      "lane": "archive",
+      "status": "candidate-unreviewed",
+      "counts_if_eligible": true,
+      "rank": 12,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "integers",
+      "name": "INTEGERS",
+      "url": "https://math.colgate.edu/~integers/",
+      "lane": "journal",
+      "status": "candidate-unreviewed",
+      "counts_if_eligible": true,
+      "rank": 13,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "jis",
+      "name": "Journal of Integer Sequences",
+      "url": "https://cs.uwaterloo.ca/journals/JIS/",
+      "lane": "journal",
+      "status": "candidate-unreviewed",
+      "counts_if_eligible": true,
+      "rank": 14,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "exmath",
+      "name": "Experimental Mathematics",
+      "url": "https://www.tandfonline.com/journals/uexm20",
+      "lane": "journal",
+      "status": "candidate-unreviewed",
+      "counts_if_eligible": true,
+      "rank": 15,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "ccchallenge",
+      "name": "CCChallenge",
+      "url": "https://github.com/ilakkmanoharan/ccchallenge",
+      "lane": "formal",
+      "status": "candidate-unreviewed",
+      "counts_if_eligible": true,
+      "rank": 16,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "oeis",
+      "name": "OEIS",
+      "url": "https://oeis.org/Submit.html",
+      "lane": "sequence",
+      "status": "candidate-unreviewed",
+      "counts_if_eligible": false,
+      "rank": 17,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "lmcs",
+      "name": "Logical Methods in Computer Science",
+      "url": "https://lmcs.episciences.org/",
+      "lane": "journal",
+      "status": "candidate-unreviewed",
+      "counts_if_eligible": true,
+      "rank": 18,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "cade",
+      "name": "CADE",
+      "url": "https://www.cadeinc.org/",
+      "lane": "conference",
+      "status": "candidate-unreviewed",
+      "counts_if_eligible": true,
+      "rank": 19,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "preprints",
+      "name": "Preprints.org",
+      "url": "https://www.preprints.org/",
+      "lane": "preprint",
+      "status": "candidate-unreviewed",
+      "counts_if_eligible": true,
+      "rank": 20,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "tauceti",
+      "name": "Tau Ceti",
+      "url": "https://github.com/TauCetiProject/TauCetiRoadmap",
+      "lane": "formal",
+      "status": "candidate-unreviewed",
+      "counts_if_eligible": true,
+      "rank": 21,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "itp",
+      "name": "ITP",
+      "url": "https://itp-conference-2027.github.io/call-for/papers.html",
+      "lane": "conference",
+      "status": "candidate-unreviewed",
+      "counts_if_eligible": true,
+      "rank": 22,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "cpp",
+      "name": "Certified Programs and Proofs",
+      "url": "https://popl.sigplan.org/",
+      "lane": "conference",
+      "status": "candidate-unreviewed",
+      "counts_if_eligible": true,
+      "rank": 23,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "jar",
+      "name": "Journal of Automated Reasoning",
+      "url": "https://link.springer.com/journal/10817",
+      "lane": "journal",
+      "status": "candidate-unreviewed",
+      "counts_if_eligible": true,
+      "rank": 24,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "jfr",
+      "name": "Journal of Formalized Reasoning",
+      "lane": "journal",
+      "status": "owner-requested candidate; live scope/approval verification required",
+      "counts_if_eligible": true,
+      "rank": 25,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "jsc",
+      "name": "Journal of Symbolic Computation",
+      "lane": "journal",
+      "status": "owner-requested candidate; live scope/approval verification required",
+      "counts_if_eligible": true,
+      "rank": 26,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "tocl",
+      "name": "ACM Transactions on Computational Logic",
+      "lane": "journal",
+      "status": "owner-requested candidate; live scope/approval verification required",
+      "counts_if_eligible": true,
+      "rank": 27,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "ijcar",
+      "name": "IJCAR",
+      "lane": "conference",
+      "status": "owner-requested candidate; live scope/approval verification required",
+      "counts_if_eligible": true,
+      "rank": 28,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "ams",
+      "name": "AMS Meetings",
+      "lane": "conference",
+      "status": "owner-requested candidate; live scope/approval verification required",
+      "counts_if_eligible": true,
+      "rank": 29,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "orcid",
+      "name": "ORCID",
+      "lane": "profile",
+      "status": "owner-requested candidate; live scope/approval verification required",
+      "counts_if_eligible": false,
+      "rank": 30,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "scholar",
+      "name": "Google Scholar",
+      "lane": "profile",
+      "status": "owner-requested candidate; live scope/approval verification required",
+      "counts_if_eligible": false,
+      "rank": 31,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "researchgate",
+      "name": "ResearchGate",
+      "lane": "profile",
+      "status": "owner-requested candidate; live scope/approval verification required",
+      "counts_if_eligible": false,
+      "rank": 32,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "academia",
+      "name": "Academia.edu",
+      "lane": "profile",
+      "status": "owner-requested candidate; live scope/approval verification required",
+      "counts_if_eligible": false,
+      "rank": 33,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "semantic-scholar",
+      "name": "Semantic Scholar",
+      "lane": "index",
+      "status": "owner-requested candidate; live scope/approval verification required",
+      "counts_if_eligible": false,
+      "rank": 34,
+      "authorization": "existing exact-version approval required before external action"
+    },
+    {
+      "id": "mathoverflow",
+      "name": "MathOverflow (focused questions only)",
+      "lane": "discussion",
+      "status": "owner-requested candidate; live scope/approval verification required",
+      "counts_if_eligible": false,
+      "rank": 35,
+      "authorization": "existing exact-version approval required before external action"
+    }
+  ],
+  "deployment_gate": "current exact-head, trigger, zero-overage, full applicable regression, permitted action review, remote readback"
+}
