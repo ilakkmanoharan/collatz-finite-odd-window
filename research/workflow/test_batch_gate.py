@@ -37,6 +37,18 @@ class Tests(unittest.TestCase):
         self.assertEqual(result["components"][0]["base"],"research/existing-parent")
         with self.assertRaises(ValueError):
             plan(self.fixture(),self.root,"bad..branch")
+    def test_base_cannot_collide_with_any_generated_branch(self):
+        manifest = self.fixture()
+        result = plan(manifest, self.root)
+        generated = [x["head"] for x in result["components"]] + [result["batch"]["head"]]
+        for ref in generated:
+            for base in (ref, ref.upper()):
+                with self.subTest(base=base):
+                    with self.assertRaisesRegex(ValueError, "stack base collides"):
+                        plan(manifest, self.root, base)
+        self.assertEqual(plan(manifest, self.root, "research/older-batch")["components"][0]["base"],
+                         "research/older-batch")
+
     def test_immutable_toolchain(self):
         m=self.fixture()
         p=m["components"][-1]
@@ -53,7 +65,7 @@ class Tests(unittest.TestCase):
         m["components"].pop()
         m["components"][-1]["status"]="counterexample"
         result=plan(m,self.root)
-        self.assertEqual(result["open_obligations"],[])
+        self.assertEqual(result["open_obligations"],[m["components"][-1]["id"]])
         self.assertEqual(result["counterexample_hypotheses"],[m["components"][-1]["id"]])
     def test_verified_reduction_requires_own_receipt(self):
         m=self.fixture()
